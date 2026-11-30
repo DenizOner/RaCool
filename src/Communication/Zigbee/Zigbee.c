@@ -1148,9 +1148,8 @@ bool Zigbee_IsBootReady(const IService *service) {
 }
 
 static int32_t Zigbee_CheckHealth(IService *self) {
-  return (zigbeeService.currentState == SERVICE_STATE_STARTED && GetConnected() &&
+  return (zigbeeService.currentState == SERVICE_STATE_STARTED &&
       !atomic_load(&zigbeeService.closing) && atomic_load(&zigbeeService.pluginsReady) &&
-      !atomic_load(&zigbeeService.connectionNotificationPending) &&
       !atomic_load(&zigbeeService.reportingScheduleFailed) &&
       !atomic_load(&zigbeeService.reportingApplyFailed)) ? 0 : -1;
 }
