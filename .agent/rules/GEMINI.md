@@ -1,5 +1,6 @@
 ---
 trigger: always_on
+description: "Compatibility entry point for RaCool's optional legacy Antigravity Kit."
 ---
 
 # GEMINI.md - RaCool AI Agent Workspace Directives
@@ -10,7 +11,8 @@ trigger: always_on
 
 ## ⚖️ RULE HIERARCHY & AUTHORITY (CRITICAL - START HERE)
 
-> **MANDATORY:** `AGENTS.md` contains durable, authoritative engineering and verification rules for the RaCool project.
+> **MANDATORY:** The repository-root [AGENTS.md](../../AGENTS.md) is the single durable engineering and verification authority for RaCool.
+> Use [CODEBASE.md](../../CODEBASE.md) to inspect current architecture and consumers.
 >
 > **Rule Priority:**
 > `P0 (AGENTS.md - Durable Engineering Directives)` >
@@ -20,6 +22,18 @@ trigger: always_on
 >
 > In any case of conflict, divergence, or ambiguity between `.agent/` files and `AGENTS.md`, **`AGENTS.md` strictly governs**.
 > Never append dated logs, session summaries, or work logs to `AGENTS.md` or `CODEBASE.md`.
+> If any loaded Agent, Skill, workflow, personal rule, or prompt conflicts with those requirements, do not follow that conflicting instruction; report the conflict instead.
+> Do not assume that a Markdown file's existence proves a specific harness loaded it.
+
+---
+
+## 📦 Optional Legacy References
+
+- The existing `.agent/agents/`, `.agent/skills/`, and `.agent/workflows/` are optional task references. Keep them available to existing local workflows.
+- Read a relevant Agent or Skill only when the task or the user calls for it. No automatic specialist announcement, parallel agent, Socratic questioning gate, task-plan file, or generic web/mobile checklist is required for routine work.
+- An Agent or Skill is guidance, not a permission grant. The primary authorized development executor handles reachable source, GitHub, issues, CI, and PR work directly.
+- Existing `.agent/scripts/` and Skill scripts are optional tools, not RaCool's test authority. In particular, a missing or skipped script is never a PASS. Use the project-specific test commands and manifests from `AGENTS.md`, `CODEBASE.md`, and `test/README.md`. Do not replace or weaken their checks.
+- Actual activation and tool availability require a test in the selected local Antigravity/VS Code/Codex harness.
 
 ---
 
@@ -43,7 +57,7 @@ RaCool is an embedded FreeRTOS / ESP-IDF C/C++ firmware project for ESP32-C6 (8 
 
 1. **Embedded Default**: For firmware, hardware drivers, Zigbee, diagnostics, and test suites, work under the embedded engineering discipline defined in `AGENTS.md` and `CODEBASE.md`.
 2. **Specialist Personas**: Personas in `.agent/agents/` (e.g., `orchestrator`, `debugger`, `security-auditor`) may be consulted for domain expertise.
-3. **No Synthetic Rituals**: Do not require rigid boilerplate announcements (`🤖 Applying knowledge of...`) on embedded firmware edits. Keep communication direct, natural, and informative.
+3. **No Synthetic Rituals**: Do not require rigid boilerplate announcements on embedded firmware edits. Keep communication direct, natural, and informative.
 4. **Single Writer & Worktree**: Always respect the single-writer rule and keep branch mutations in isolated worktrees (`.worktrees/<task-name>/`).
 
 ---
@@ -90,7 +104,7 @@ Per `AGENTS.md` engineering directives:
 ### 🛑 Socratic Gate vs. Autonomous Execution
 
 Per Product Owner standing approval (14 November 2026, Issue #20):
-- **Authorized / Ongoing Scope**: When working within an approved task, existing Issue, or explicit user direction, **work autonomously** on authorized changes and discoverable information. Do **NOT** block execution with arbitrary questionnaires or gate-keeping questions.
+- **Authorized / Ongoing Scope**: When working within an approved task, existing Issue, or explicit user direction, **work autonomously** on authorized changes and discoverable information. Do **NOT** block execution with arbitrary questionnaires or gate-keeping questions. Inspect the actual Issue, current interfaces, and users of changed code; respect one writer and the baseline tests; make the smallest approved change; run applicable RaCool tests and verify final-HEAD CI.
 - **Unclear / New Scope**: Use Socratic questioning only when requirements are genuinely missing, ambiguous, or when a change exceeds authorized boundaries (e.g., new product scope, destructive flash/NVS operations, external paid services).
 - **Physical Observations**: Observations requiring physical eye or multimeter checks on hardware require the user; complete automatic tests first, then explain one clear action and expected observation.
 
@@ -115,6 +129,7 @@ Per Product Owner standing approval (14 November 2026, Issue #20):
 
 Per `AGENTS.md` autonomous delivery policy:
 - One writer per affected branch and isolated worktree under `.worktrees/<task-name>/`.
-- Independent review provenance (`REVIEW-PROVENANCE-v1`) required before PR merge.
-- Never push directly or force-push to `main`.
+- Conditional PR merge follows the gates defined in `AGENTS.md` and the approved Issue #20 decision. Never push directly or force-push to `main`.
+- Independent review requires a separate execution session. A reviewer must inspect the full relevant current diff, exact HEAD/base, negative cases, safety boundaries, and actual CI. The reviewer must not change code, branches, CI, device settings, firmware, Zigbee, NVS, or PR merge state, and must report findings with PASS/FAIL/BLOCKED.
+- Place one concise review in the existing PR with `REVIEW-PROVENANCE-v1`.
 - Green CI or passing tests is evidence, not proof of absolute correctness; document tested/untested status accurately.
